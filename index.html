@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Christmas Spot the Difference for Kids | Free Online Game</title>
+<meta name="description" content="Free Christmas spot the difference game for young children. Six festive picture levels with Santa, a reindeer, a penguin, a highland cow, a baby cow and a snow globe. Big, touch-friendly and made for classroom whiteboards.">
+<meta property="og:title" content="Christmas Spot the Difference">
+<meta property="og:description" content="Free Christmas spot the difference game for young children, made for classroom whiteboards.">
+<meta property="og:type" content="website">
+<link rel="canonical" href="https://mylesluis.github.io/GatewaySpotTheDifference/">
+<meta property="og:url" content="https://mylesluis.github.io/GatewaySpotTheDifference/">
+<meta name="claude:search" content="A Christmas spot-the-difference game for young children. Players compare two side-by-side illustrated scenes and click the changes on either picture, with circles marking each find, a counter, timer, hints and a reveal button. Four levels: a snowman with a highland calf, a toy shelf, a highland cow pulling a flying sleigh at night, and a cosy fireplace with a sleeping cat. A kids' puzzle website with a festive holly-green look.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: a cheerful children's Christmas puzzle, warm and bright
+   IDEA a festive puzzle-book spread: two framed picture cards on a holly-green tablecloth
+   PICTURE the two hand-drawn SVG scenes of highland cows at Christmas, side by side
+   COLOUR holly green ground, snow-white frames, Santa red buttons, gold accents
+   TYPE Fredoka for titles and counters, Nunito for text
+   LAYOUT title and level picker on top, status bar, then the two pictures; stacked on phones */
+:root{color-scheme:dark;--bg:#0e4d2f;--deep:#093a22;--ink:#fdf6e3;--soft:#cfe5d6;--red:#d62839;--red2:#a81e2c;--gold:#f2c14e;--card:#fffaf0;--cardink:#26301f}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip;background-image:radial-gradient(rgba(255,255,255,.06) 1.5px,transparent 1.6px);background-size:26px 26px}
+.band{padding-block:clamp(14px,2vw,28px);padding-left:max(4vw,16px);padding-right:max(4vw,16px)}
+.wrap{max-width:1800px;margin:0 auto}
+@media(min-width:641px){.stage,.wide{max-width:calc((100svh - 330px)*0.983*2 + 64px);min-width:min(100%,760px);margin-inline:auto}.bar{max-width:1240px;margin-inline:auto}}
+header{background:var(--deep);border-bottom:6px solid var(--red);box-shadow:0 6px 0 var(--gold) inset}
+.hd{display:flex;flex-wrap:wrap;gap:18px 32px;align-items:center;justify-content:space-between}
+.brand{display:flex;gap:14px;align-items:center}
+.brand svg{width:64px;height:64px;flex:none}
+h1{font:700 clamp(28px,3.2vw,44px)/1.05 Fredoka,system-ui,sans-serif;margin:0;letter-spacing:-.01em;text-wrap:balance}
+.sub{margin:4px 0 0;color:var(--soft);max-width:56ch}
+.levels{display:flex;flex-wrap:wrap;gap:10px}
+.lv{font:600 16px/1.2 Fredoka,sans-serif;border:3px solid transparent;background:#14603b;color:var(--ink);border-radius:14px;padding:10px 16px;min-height:48px;cursor:pointer;text-align:left}
+.lv small{display:block;font:700 13px Nunito,sans-serif;color:var(--soft)}
+@media(max-height:900px) and (min-width:641px){.sub{display:none}.brand svg{width:52px;height:52px}}
+.lv:hover{background:#1a7347}
+.lv[aria-pressed=true]{background:var(--card);color:var(--cardink);border-color:var(--gold)}
+.lv[aria-pressed=true] small{color:#5b6b52}
+.lv .done{color:var(--gold)}
+.bar{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;justify-content:space-between;margin-bottom:16px}
+.count{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.big{font:700 clamp(24px,3vw,32px)/1 Fredoka,sans-serif;white-space:nowrap}
+.bells{display:flex;gap:4px;flex-wrap:wrap}
+.bells span{width:22px;height:22px;border-radius:50%;border:3px solid var(--gold);background:transparent;transition:background .2s}
+.bells span.on{background:var(--gold)}
+.timer{font:600 18px Fredoka,sans-serif;color:var(--soft);white-space:nowrap;font-variant-numeric:tabular-nums}
+.btns{display:flex;gap:10px;flex-wrap:wrap}
+button.b{font:600 16px Fredoka,sans-serif;border:0;border-radius:12px;min-height:44px;padding:8px 16px;cursor:pointer;background:var(--red);color:#fff;box-shadow:0 4px 0 var(--red2)}
+button.b:active{transform:translateY(3px);box-shadow:0 1px 0 var(--red2)}
+button.b.gold{background:var(--gold);color:#3b2a05;box-shadow:0 4px 0 #b88a1c}
+button.b.ghost{background:#14603b;color:var(--ink);box-shadow:0 4px 0 #0a3b24}
+button:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.stage{position:relative}
+.pics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(12px,2vw,24px)}
+figure{margin:0;background:var(--card);border-radius:18px;padding:10px 10px 8px;box-shadow:0 8px 0 rgba(0,0,0,.22)}
+figure svg{display:block;width:100%;height:auto;aspect-ratio:400/407;border-radius:10px;cursor:crosshair;touch-action:manipulation;user-select:none}
+figcaption{color:var(--cardink);font:600 15px Fredoka,sans-serif;padding:6px 4px 0;display:flex;justify-content:space-between}
+figcaption span{color:#6b7a62;font:700 13px Nunito,sans-serif}
+.mk{animation:pop .35s ease-out both;transform-box:fill-box;transform-origin:center}
+@keyframes pop{from{transform:scale(.3);opacity:0}to{transform:scale(1);opacity:1}}
+.miss{transition:opacity .5s}
+.hintc{animation:pulse .6s ease-in-out 3 alternate;transform-box:fill-box;transform-origin:center}
+@keyframes pulse{from{opacity:.25;transform:scale(.92)}to{opacity:1;transform:scale(1.05)}}
+@media(prefers-reduced-motion:reduce){.mk,.hintc{animation:none}}
+.list{margin-top:18px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.list b{font:600 16px Fredoka,sans-serif;margin-right:4px}
+.chip{border-radius:999px;padding:4px 12px;font-weight:700;font-size:14px;background:#14603b;color:var(--soft)}
+.chip.f{background:var(--card);color:var(--cardink)}
+.chip.r{background:#f7d9a8;color:#5a3a05}
+.win{position:absolute;inset:0;display:none;place-items:center;background:rgba(9,58,34,.55);border-radius:18px;padding:16px}
+.win.show{display:grid}
+.wcard{background:var(--card);color:var(--cardink);border-radius:20px;padding:24px 28px;max-width:420px;text-align:center;border:4px solid var(--gold);box-shadow:0 10px 0 rgba(0,0,0,.25)}
+.wcard h2{font:700 32px/1.05 Fredoka,sans-serif;margin:6px 0 8px;color:var(--red2)}
+.wcard p{margin:0 0 16px}
+.wcard .btns{justify-content:center}
+.wcard svg{width:110px;height:90px}
+.icon{min-width:44px;padding:8px 12px}
+footer{color:var(--soft);font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between;border-top:2px dashed rgba(255,255,255,.18);padding-top:16px}
+@media(max-width:640px){.pics{grid-template-columns:minmax(0,1fr)}.brand svg{width:48px;height:48px}.lv{flex:1 1 30%;padding:8px 10px}}
+</style>
+</head>
+<body>
+<header class="band">
+  <div class="wrap hd">
+    <div class="brand">
+      <svg id="logo" viewBox="-100 -135 200 205" aria-hidden="true"></svg>
+      <div>
+        <h1>Christmas Spot the Difference</h1>
+        <p class="sub">The cows are getting ready for Christmas, but someone has been changing things. Tap the differences on either picture.</p>
+      </div>
+    </div>
+    <nav class="levels" id="levels" aria-label="Choose a level"></nav>
+  </div>
+</header>
+<main class="band">
+  <div class="wrap">
+    <div class="bar">
+      <div class="count">
+        <span class="big" id="cnt">0 of 6 found</span>
+        <span class="bells" id="bells" aria-hidden="true"></span>
+        <span class="timer" id="timer">0:00</span>
+      </div>
+      <div class="btns">
+        <button class="b gold" id="hint">Hint</button>
+        <button class="b ghost" id="reveal">Show me</button>
+        <button class="b" id="restart">Start again</button>
+        <button class="b ghost icon" id="snd" aria-pressed="true" title="Sound on or off">Sound on</button>
+        <button class="b ghost icon" id="fs" title="Fill the whole screen">Full screen</button>
+      </div>
+    </div>
+    <div class="stage">
+      <div class="pics">
+        <figure><svg id="pa" viewBox="0 0 400 407" role="img" aria-label="Picture A"></svg><figcaption>Picture A<span id="lvlname"></span></figcaption></figure>
+        <figure><svg id="pb" viewBox="0 0 400 407" role="img" aria-label="Picture B"></svg><figcaption>Picture B<span>Find what changed</span></figcaption></figure>
+      </div>
+      <div class="win" id="win" role="dialog" aria-modal="false" aria-labelledby="wt">
+        <div class="wcard">
+          <svg id="wcow" viewBox="-100 -105 200 175" aria-hidden="true"></svg>
+          <h2 id="wt">Moo-rry Christmas!</h2>
+          <p id="wmsg"></p>
+          <div class="btns"><button class="b ghost" id="again">Play again</button><button class="b" id="next">Next level</button></div>
+        </div>
+      </div>
+    </div>
+    <div class="list wide" id="list" aria-live="polite"></div>
+  </div>
+</main>
+<footer class="band"><div class="wrap"><span>An original game: every picture was drawn for this page.</span><span id="best"></span></div></footer>
+<script>
+{
+const $=s=>document.querySelector(s);
+const NS='http://www.w3.org/2000/svg';
+
+/* ---------- drawing helpers ---------- */
+let SW=1;
+const ol=(w=1.6)=>` stroke="#000" stroke-width="${(w*SW).toFixed(2)}" stroke-linejoin="round" stroke-linecap="round"`;
+const at=(x,y,s,fn)=>{const p=SW;SW=p/s;const r=`<g transform="translate(${x} ${y}) scale(${s})">${fn()}</g>`;SW=p;return r};
+const dark=(h,k=.8)=>{const n=parseInt(h.slice(1),16);return '#'+[n>>16,(n>>8)&255,n&255].map(v=>Math.min(255,Math.round(v*k)).toString(16).padStart(2,'0')).join('')};
+const shp=(d,fill,shade,w=1.8,sc)=>`<path d="${d}" fill="${fill}"/>${shade?`<path d="${shade}" fill="${sc||dark(fill)}"/>`:''}<path d="${d}" fill="none"${ol(w)}/>`;
+const E=(cx,cy,rx,ry,fill,w=1.6,rot=0)=>`<ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}" fill="${fill}"${rot?` transform="rotate(${rot} ${cx} ${cy})"`:''}${w?ol(w):''}/>`;
+const C=(cx,cy,r,fill,w=1.6)=>`<circle cx="${cx}" cy="${cy}" r="${r}" fill="${fill}"${w?ol(w):''}/>`;
+const star5=(cx,cy,R,fill='#ffe527')=>{const p=[];for(let i=0;i<10;i++){const r=i%2?R*.45:R,a=-Math.PI/2+i*Math.PI/5;p.push((cx+r*Math.cos(a)).toFixed(1)+','+(cy+r*Math.sin(a)).toFixed(1))}return `<polygon points="${p.join(' ')}" fill="${fill}"${ol(1.3)}/>`};
+const flake=(x,y,r)=>{const d=`M${x-r},${y} L${x+r},${y} M${x},${y-r} L${x},${y+r} M${f1(x-r*.7)},${f1(y-r*.7)} L${f1(x+r*.7)},${f1(y+r*.7)} M${f1(x-r*.7)},${f1(y+r*.7)} L${f1(x+r*.7)},${f1(y-r*.7)}`;return `<path d="${d}" stroke="#000" stroke-width="${f1(r*.34+2.8)}" stroke-linecap="round"/><path d="${d}" stroke="#83dfff" stroke-width="${f1(r*.34)}" stroke-linecap="round"/>`};
+const f1=n=>(+n).toFixed(1);
+const scloud=(x,y,rs)=>{let w=rs.reduce((a,b)=>a+2*b,0),d=`M${x},${y} L${x+w},${y}`;rs.forEach(r=>{d+=` a${r},${r} 0 0 0 ${-2*r},0`});return `<path d="${d}Z" fill="#fff"${ol(1.8)}/>`};
+
+/* the highland cow face, front view, centred on (0,0), about 100 wide */
+const F='#d87a30',FL='#eda05a',HN='#f4e7c6';
+const face=(o={})=>{
+  let g='';
+  const horn='M-36,-30 C-64,-34 -90,-52 -92,-92 C-78,-66 -60,-56 -34,-50 Z',hs='M-38,-36 C-64,-40 -84,-56 -90,-84 C-82,-64 -66,-54 -36,-48Z';
+  g+=shp(horn,HN,hs,2)+`<g transform="scale(-1,1)">${shp(horn,HN,hs,2)}</g>`;
+  if(o.lights){g+=`<path d="M-40,-34 Q-56,-44 -64,-52 Q-76,-62 -82,-72 Q-88,-82 -90,-88" fill="none"${ol(1.3)}/>`;[[-45,-38],[-62,-50],[-78,-66],[-88,-82]].forEach(([x,y],i)=>{g+=`<rect x="${x-2.5}" y="${y-3}" width="5" height="4" fill="#555"${ol(1)}/>`+E(x,y+5,4,6,o.lights[i],1.3)+E(x-1.2,y+3.5,1,2,'#fff',0)})}
+  if(o.holly)g+=E(54,-50,11,5,'#2f8f46',1.4,-30)+E(70,-50,11,5,'#2f8f46',1.4,30)+C(60,-56,3.6,'#e52e2e',1.2)+C(66,-58,3.6,'#e52e2e',1.2)+C(63,-51,3.6,'#e52e2e',1.2);
+  [-1,1].forEach(sx=>{g+=E(sx*58,-26,20,10,F,1.8,sx*20)+E(sx*60,-26,12,5,'#f0a98c',0,sx*20)});
+  if(o.tag)g+=`<rect x="-70" y="-22" width="13" height="15" rx="2.5" fill="#ffd41d"${ol(1.4)} transform="rotate(-15 -63 -14)"/><circle cx="-63" cy="-18" r="1.8" fill="#000"/>`;
+  const lk='M-44,-20 L-60,-12 L-50,-6 L-62,6 L-50,10 L-58,24 L-42,26 Z';
+  g+=shp(lk,F,'',1.8)+`<g transform="scale(-1,1)">${shp(lk,F,'',1.8)}</g>`;
+  g+=shp('M-46,-40 Q-54,14 -30,52 Q0,70 30,52 Q54,14 46,-40 Q0,-64 -46,-40 Z',F,'M30,-50 Q52,0 34,46 Q20,60 2,64 Q30,40 30,-50Z',2);
+  [-1,1].forEach(sx=>{g+=E(sx*18,14,11,12,'#fff',1.8)+E(sx*18+1.5,16,6.5,8,'#000',0)+C(sx*18+4,11.5,2.4,'#fff',0)});
+  if(o.lashes)g+=`<path d="M28,8 l6,-4 M30,14 l7,-1 M29,20 l6,2" fill="none"${ol(1.6)}/>`;
+  const tips=[[46,-6],[36,2],[26,-6],[15,3],[5,-5],[-5,3],[-15,-6],[-26,2],[-36,-6],[-46,-2]];
+  let fr='M-52,-26 Q-54,-64 0,-68 Q54,-64 52,-26';
+  tips.forEach(([tx,ty])=>{fr+=` Q${tx+4},${ty-6} ${tx},${ty} Q${tx-2},${ty-9} ${tx-5},-14`});
+  g+=shp(fr+'Z',FL,'M30,-62 Q54,-56 52,-26 Q46,-12 46,-6 Q40,-20 40,-30 Q42,-50 30,-62Z',2);
+  tips.forEach(([tx,ty],i)=>{if(i%2)g+=`<path d="M${tx+3},-54 Q${tx+6},-30 ${tx+1},${ty-5}" fill="none"${ol(1.2)}/>`});
+  g+=shp('M-30,44 A30,18 0 1 0 30,44 A30,18 0 1 0 -30,44Z','#f2b39a','M22,32 Q34,46 18,58 Q6,63 -8,62 Q16,54 22,32Z',2);
+  g+=E(-11,40,4,5,'#5a2a1a',0)+E(11,40,4,5,'#5a2a1a',0);
+  g+=o.tongue===false?`<path d="M-12,51 Q0,60 12,51" fill="none"${ol(1.6)}/>`:`<path d="M-12,50 Q0,63 12,50 Q0,54 -12,50Z" fill="#6b1d1d"${ol(1.4)}/><path d="M-6,56 Q0,61 6,56 Q0,53.5 -6,56Z" fill="#ff6f8a"/>`;
+  if(o.hat)g+=shp('M-34,-58 Q-24,-118 48,-126 Q68,-124 64,-110 Q32,-100 34,-58 Z','#e52e2e','M10,-60 Q14,-100 56,-112 Q60,-104 52,-104 Q30,-96 34,-58Z',2)+shp('M-42,-56 Q-44,-72 -30,-72 Q0,-76 30,-72 Q44,-72 42,-56 Q0,-50 -42,-56Z','#fff','',2)+C(64,-118,12,o.pom||'#fff',2);
+  if(o.crown)g+=shp('M-38,-54 L-40,-88 L-24,-72 L-12,-96 L0,-74 L12,-96 L24,-72 L40,-88 L38,-54 Z',o.crown,'M20,-56 L24,-72 L40,-88 L38,-54Z',2)+C(0,-62,4,'#e52e2e',1.4);
+  if(o.goggles)g+=`<path d="M-50,-40 Q0,-56 50,-40" fill="none" stroke="#000" stroke-width="${f1(7*SW)}"/><path d="M-50,-40 Q0,-56 50,-40" fill="none" stroke="#e52e2e" stroke-width="${f1(4*SW)}"/>`+[-1,1].map(sx=>C(sx*17,-44,13,'#555',2)+C(sx*17,-44,9,o.goggles,1.4)+`<path d="M${sx*17-5},-47 l5,-4" stroke="#fff" stroke-width="${f1(2.2*SW)}" stroke-linecap="round"/>`).join('');
+  if(o.beanie)g+=shp('M-48,-40 Q-48,-100 0,-102 Q48,-100 48,-40 Z',o.beanie,'M20,-98 Q48,-92 48,-40 L28,-40 Q36,-80 20,-98Z',2)+shp('M-52,-48 L52,-48 L52,-32 L-52,-32Z','#fff','',2)+C(0,-108,16,o.bpom||'#fff',2);
+  if(o.bow)g+=`<path d="M-24,-52 L-44,-64 L-42,-40 Z" fill="${o.bow}"${ol(1.6)}/><path d="M-24,-52 L-4,-64 L-6,-40 Z" fill="${o.bow}"${ol(1.6)}/>`+C(-24,-52,5,o.bow,1.6);
+  return g;
+};
+/* a sitting highland cow: seat at (0,0), head at (0,-150) */
+const sitBody=(o={})=>{
+  let g='';
+  const tor='M-58,0 L-66,-14 L-60,-20 L-70,-36 L-62,-42 L-70,-60 L-60,-66 L-64,-84 L-50,-90 L-46,-104 Q0,-120 46,-104 L50,-90 L64,-84 L60,-66 L70,-60 L62,-42 L70,-36 L60,-20 L66,-14 L58,0 Z';
+  g+=shp(tor,F,'M40,-102 L46,-104 L50,-90 L64,-84 L60,-66 L70,-60 L62,-42 L70,-36 L60,-20 L66,-14 L58,0 L32,0 Q50,-50 40,-102Z',2);
+  g+=`<path d="M-30,-80 q4,12 0,22 M-10,-92 q4,12 0,24 M14,-86 q4,12 0,22 M-24,-40 q4,10 0,20 M24,-46 q4,10 0,20" fill="none"${ol(1.2)}/>`;
+  const leg=x=>`<rect x="${x}" y="-12" width="22" height="48" rx="9" fill="${F}"${ol(1.8)}/>`+(o.socks?`<rect x="${x}" y="6" width="22" height="22" fill="${o.socks}"${ol(1.6)}/>`+(o.stripes!==false||x>0?`<path d="M${x+1},13 h20 M${x+1},20 h20" fill="none" stroke="#fff" stroke-width="${f1(3*SW)}"/>`:''):'')+`<rect x="${x-1}" y="28" width="24" height="11" rx="4" fill="#3b2416"${ol(1.6)}/>`;
+  g+=leg(-38)+leg(16);
+  if(o.mug)g+=`<path d="M12,-48 q9,0 9,7 q0,7 -9,7" fill="none"${ol(5)}/><path d="M12,-48 q9,0 9,7 q0,7 -9,7" fill="none" stroke="#e52e2e" stroke-width="${f1(2.4*SW)}"/><rect x="-10" y="-56" width="24" height="26" rx="3" fill="#e52e2e"${ol(1.8)}/><rect x="-10" y="-48" width="24" height="4" fill="#fff"/><path d="M-2,-62 q-3,-5 0,-10 M6,-62 q-3,-5 0,-10" fill="none"${ol(1.2)}/>`;
+  const arm='M-44,-74 Q-58,-40 -32,-28 Q-18,-24 -12,-36 Q-30,-44 -28,-70 Z',hoof=E(-17,-32,8,6,'#3b2416',1.6);
+  g+=shp(arm,F,'',1.8)+hoof+`<g transform="scale(-1,1)">${shp(arm,F,'',1.8)+hoof}</g>`;
+  if(o.scarf){g+=shp('M-46,-114 Q0,-96 46,-114 L46,-98 Q0,-80 -46,-98 Z',o.scarf,'',1.8)+shp('M24,-102 Q60,-92 88,-112 L94,-96 Q62,-74 28,-88Z',o.scarf,'',1.8);if(o.scarfStripes)g+=`<path d="M50,-95 L56,-81 M66,-99 L72,-86 M80,-106 L86,-93" fill="none" stroke="#fff" stroke-width="${f1(3.5*SW)}"/>`}
+  g+=at(0,-150,.8,()=>face(o));
+  return g;
+};
+
+const gift=(x,y,w,h,box,rib,vx,hy,extra='')=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${box}"/><rect x="${x+w*.72}" y="${y}" width="${w*.28}" height="${h}" fill="${dark(box)}"/>${extra}<rect x="${vx-6}" y="${y}" width="12" height="${h}" fill="${rib}"${ol(1.4)}/>${hy!=null?`<rect x="${x}" y="${hy-6}" width="${w}" height="12" fill="${rib}"${ol(1.4)}/>`:''}<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="none"${ol(2)}/>`;
+const bow=(x,y,c,k)=>`<path d="M${x},${y} Q${x-26},${y-24} ${x-30},${y-6} Q${x-26},${y+8} ${x},${y} Z" fill="${c}"${ol(1.8)}/><path d="M${x},${y} Q${x+26},${y-24} ${x+30},${y-6} Q${x+26},${y+8} ${x},${y} Z" fill="${c}"${ol(1.8)}/><path d="M${x-4},${y+2} L${x-12},${y+18} L${x-2},${y+14} Z M${x+4},${y+2} L${x+12},${y+18} L${x+2},${y+14} Z" fill="${c}"${ol(1.4)}/>${C(x,y,6,k||c,1.8)}`;
+/* ---------- scenes: 3D cartoon renders (A and B) ---------- */
+const pic=n=>D=>`<image href="img/s${n}${D.size?'B':'A'}.jpg" x="0" y="0" width="400" height="407" preserveAspectRatio="none"/>`;
+[1,2,3,4,5,6].forEach(n=>['A','B'].forEach(v=>{const i=new Image();i.src=`img/s${n}${v}.jpg`}));
+
+/* ---------- levels ---------- */
+const LEVELS=[
+ {name:'Santa',draw:pic(1),diffs:[{id:"cloud",x:80,y:62,r:28,t:"Missing cloud"},{id:"present",x:357,y:214,r:18,t:"Purple present"},{id:"glove",x:76,y:269,r:21,t:"Glove colour"},{id:"buckle",x:166,y:279,r:21,t:"Silver buckle"},{id:"boot",x:133,y:345,r:21,t:"Brown boot"},{id:"runners",x:318,y:308,r:52,t:"Grey sleigh runners"}]},
+ {name:'Reindeer',draw:pic(2),diffs:[{id:"bulb",x:115,y:88,r:17,t:"Blue light"},{id:"gone",x:314,y:135,r:14,t:"Missing light"},{id:"shine",x:102,y:190,r:22,t:"No shine on nose"},{id:"redbulb",x:289,y:202,r:16,t:"Red light"},{id:"bulb2",x:163,y:308,r:16,t:"Green light"},{id:"scarf",x:238,y:322,r:46,t:"Blue scarf"}]},
+ {name:'Penguin',draw:pic(3),diffs:[{id:"flake",x:162,y:60,r:14,t:"Missing snowflake on hat"},{id:"brow",x:241,y:110,r:16,t:"Missing eyebrow"},{id:"pompom",x:70,y:191,r:35,t:"Red pompom"},{id:"eye",x:181,y:168,r:22,t:"Blue eye"},{id:"fringe",x:266,y:307,r:22,t:"Yellow scarf fringe"},{id:"foot",x:195,y:368,r:20,t:"Red foot"}]},
+ {name:'Highland cow',draw:pic(4),diffs:[{id:"horn",x:322,y:98,r:28,t:"Brown horn"},{id:"berry",x:150,y:93,r:14,t:"Yellow berry"},{id:"shine",x:240,y:167,r:14,t:"Missing eye shine"},{id:"tassels",x:100,y:318,r:28,t:"Green scarf end"},{id:"pflake",x:176,y:326,r:16,t:"Missing snowflake on present"},{id:"hoof",x:307,y:360,r:22,t:"Grey hoof"}]},
+ {name:'Baby cow',draw:pic(5),diffs:[{id:"berry",x:115,y:105,r:14,t:"Yellow berry"},{id:"ear",x:305,y:115,r:26,t:"White ear"},{id:"tail",x:60,y:278,r:28,t:"Brown tail"},{id:"bow",x:230,y:272,r:24,t:"Blue bow"},{id:"spot",x:103,y:332,r:16,t:"Missing spot on leg"},{id:"star",x:362,y:356,r:14,t:"Missing star on present"}]},
+ {name:'Snow globe',draw:pic(6),diffs:[{id:"star",t:"Missing star",x:92,y:90,r:25},{id:"snowman",t:"Missing snowman",x:325,y:258,r:46},{id:"bauble",t:"Bauble colour",x:58,y:248,r:18},{id:"cane",t:"Green candy cane",x:239,y:290,r:18},{id:"shine",x:366,y:97,r:26,t:"Missing shine on glass"},{id:"chimney",x:258,y:182,r:22,t:"Grey chimney"}]}
+];
+
+/* ---------- game state ---------- */
+let S={lvl:0,found:[],shown:[],misses:0,hints:0,el:0};
+let t0=Date.now(),tick=null,done=false;
+let best={};try{best=JSON.parse(localStorage.getItem('hcstd-best')||'{}')||{}}catch(e){best={}}
+const fmt=ms=>{const s=Math.floor(ms/1000);return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
+const L=()=>LEVELS[S.lvl];
+const pa=$('#pa'),pb=$('#pb');
+
+const parts=d=>[d].concat(d.also||[]);
+const mark=(d,cls)=>{[pa,pb].forEach(svg=>{const g=document.createElementNS(NS,'g');g.setAttribute('class','mk');g.dataset.id=d.id;
+  g.innerHTML=parts(d).map(c=>cls==='shown'?`<circle cx="${c.x}" cy="${c.y}" r="${c.r+3}" fill="none" stroke="#fff" stroke-width="6"/><circle cx="${c.x}" cy="${c.y}" r="${c.r+3}" fill="none" stroke="#f77f00" stroke-width="3.5" stroke-dasharray="6 4"/>`
+  :`<circle cx="${c.x}" cy="${c.y}" r="${c.r+3}" fill="none" stroke="#fff" stroke-width="7"/><circle cx="${c.x}" cy="${c.y}" r="${c.r+3}" fill="none" stroke="#16a34a" stroke-width="4"/>`).join('');
+  svg.appendChild(g)})};
+
+const render=()=>{
+  const lv=L(),n=lv.diffs.length,f=S.found.length;
+  $('#cnt').textContent=`${f} of ${n} found`;
+  $('#bells').innerHTML=lv.diffs.map((d,i)=>`<span class="${i<f?'on':''}"></span>`).join('');
+  $('#list').innerHTML='<b>Differences:</b>'+lv.diffs.map(d=>S.found.includes(d.id)?`<span class="chip f">${d.t}</span>`:S.shown.includes(d.id)?`<span class="chip r">${d.t}</span>`:'<span class="chip">?</span>').join('');
+  $('#levels').innerHTML=LEVELS.map((l,i)=>`<button class="lv" data-i="${i}" aria-pressed="${i===S.lvl}">Level ${i+1}: ${l.name}<small>${l.diffs.length} to find${best[i]!=null?` <span class="done">best ${fmt(best[i])}</span>`:''}</small></button>`).join('');
+  $('#lvlname').textContent=`Level ${S.lvl+1}: ${lv.name}`;
+  const bs=LEVELS.map((l,i)=>best[i]!=null?`${l.name} ${fmt(best[i])}`:null).filter(Boolean);
+  $('#best').textContent=bs.length?'Best times: '+bs.join(', '):'Find them all to set a best time.';
+};
+
+const load=(lvl,keep)=>{
+  S.lvl=lvl;
+  if(!keep){S.found=[];S.shown=[];S.misses=0;S.hints=0;S.el=0}
+  const lv=L(),all=new Set(lv.diffs.map(d=>d.id));
+  pa.innerHTML=lv.draw(new Set());pb.innerHTML=lv.draw(all);
+  lv.diffs.forEach(d=>{if(S.found.includes(d.id))mark(d,'found');else if(S.shown.includes(d.id))mark(d,'shown')});
+  done=S.found.length+S.shown.length>=lv.diffs.length;
+  $('#win').classList.remove('show');
+  t0=Date.now()-S.el;clearInterval(tick);
+  tick=setInterval(()=>{if(!done){S.el=Date.now()-t0;$('#timer').textContent=fmt(S.el)}},500);
+  $('#timer').textContent=fmt(S.el);
+  render();
+};
+
+const finish=()=>{
+  done=true;S.el=Date.now()-t0;$('#timer').textContent=fmt(S.el);
+  const n=L().diffs.length,clean=S.shown.length===0;
+  let msg=clean?`You spotted all ${n} differences in ${fmt(S.el)}`:`You found ${S.found.length} of ${n} yourself`;
+  msg+=clean?(S.misses?` with ${S.misses} wrong ${S.misses===1?'guess':'guesses'}.`:' without a single wrong guess!'):'. Have another go to find them all on your own!';
+  if(clean&&S.hints===0&&(best[S.lvl]==null||S.el<best[S.lvl])){best[S.lvl]=S.el;msg+=' New best time!';try{localStorage.setItem('hcstd-best',JSON.stringify(best))}catch(e){}}
+  else if(clean&&S.hints)msg+=` You used ${S.hints} ${S.hints===1?'hint':'hints'}.`;
+  $('#wt').textContent=clean?'Moo-rry Christmas!':'All shown!';
+  $('#wmsg').textContent=msg;
+  $('#next').textContent=S.lvl<LEVELS.length-1?'Next level':'Back to level 1';
+  $('#win').classList.add('show');render();if(clean)sfx('win');
+};
+
+const svgPoint=(svg,e)=>{const p=svg.createSVGPoint();p.x=e.clientX;p.y=e.clientY;return p.matrixTransform(svg.getScreenCTM().inverse())};
+const onClick=e=>{
+  if(done)return;
+  const svg=e.currentTarget,p=svgPoint(svg,e);
+  const hit=L().diffs.find(d=>parts(d).some(c=>Math.hypot(c.x-p.x,c.y-p.y)<=c.r+8));
+  if(hit){
+    if(S.found.includes(hit.id)||S.shown.includes(hit.id))return;
+    S.found.push(hit.id);mark(hit,'found');render();sfx('yes');
+    if(S.found.length+S.shown.length>=L().diffs.length)setTimeout(finish,450);
+    return;
+  }
+  S.misses++;sfx('no');
+  const g=document.createElementNS(NS,'g');g.setAttribute('class','miss');
+  g.innerHTML=`<path d="M${p.x-8},${p.y-8} L${p.x+8},${p.y+8} M${p.x+8},${p.y-8} L${p.x-8},${p.y+8}" stroke="#fff" stroke-width="7" stroke-linecap="round"/><path d="M${p.x-8},${p.y-8} L${p.x+8},${p.y+8} M${p.x+8},${p.y-8} L${p.x-8},${p.y+8}" stroke="#d62839" stroke-width="4" stroke-linecap="round"/>`;
+  svg.appendChild(g);setTimeout(()=>{g.style.opacity='0'},500);setTimeout(()=>g.remove(),1050);
+};
+pa.addEventListener('click',onClick);pb.addEventListener('click',onClick);
+
+$('#hint').addEventListener('click',()=>{
+  if(done)return;
+  const left=L().diffs.filter(d=>!S.found.includes(d.id)&&!S.shown.includes(d.id));if(!left.length)return;
+  const d=left[Math.floor(Math.random()*left.length)];S.hints++;
+  const ox=d.x+(Math.random()*16-8),oy=d.y+(Math.random()*16-8),r=d.r+26;
+  [pa,pb].forEach(svg=>{const g=document.createElementNS(NS,'g');g.setAttribute('class','hintc');g.style.pointerEvents='none';
+    g.innerHTML=`<circle cx="${ox}" cy="${oy}" r="${r}" fill="#f2c14e" fill-opacity=".18" stroke="#f2c14e" stroke-width="3"/>`;svg.appendChild(g);setTimeout(()=>g.remove(),2200)});
+});
+$('#reveal').addEventListener('click',()=>{
+  if(done)return;
+  L().diffs.forEach(d=>{if(!S.found.includes(d.id)&&!S.shown.includes(d.id)){S.shown.push(d.id);mark(d,'shown')}});
+  render();setTimeout(finish,600);
+});
+let snd=true,ac=null;
+const sfx=k=>{if(!snd)return;try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();const notes={yes:[[784,0],[1047,.09]],no:[[196,0]],win:[[523,0],[659,.12],[784,.24],[1047,.36],[1319,.5]]}[k];notes.forEach(([f,t])=>{const o=ac.createOscillator(),g=ac.createGain(),t0=ac.currentTime+t;o.type=k==='no'?'triangle':'sine';o.frequency.value=f;g.gain.setValueAtTime(.0001,t0);g.gain.exponentialRampToValueAtTime(k==='no'?.12:.25,t0+.02);g.gain.exponentialRampToValueAtTime(.0001,t0+(k==='no'?.25:.45));o.connect(g).connect(ac.destination);o.start(t0);o.stop(t0+.5)})}catch(e){}};
+$('#snd').addEventListener('click',e=>{snd=!snd;e.currentTarget.textContent=snd?'Sound on':'Sound off';e.currentTarget.setAttribute('aria-pressed',snd)});
+$('#fs').addEventListener('click',()=>{try{const d=document;if(d.fullscreenElement)d.exitFullscreen();else{const p=d.documentElement.requestFullscreen?.();p&&p.catch(()=>{})}}catch(e){}});
+$('#restart').addEventListener('click',()=>load(S.lvl));
+$('#again').addEventListener('click',()=>load(S.lvl));
+$('#next').addEventListener('click',()=>load((S.lvl+1)%LEVELS.length));
+$('#levels').addEventListener('click',e=>{const b=e.target.closest('.lv');if(b)load(+b.dataset.i)});
+
+SW=2.4;$('#logo').innerHTML=face({hat:true});SW=1;
+SW=2.4;$('#wcow').innerHTML=face({crown:'#ffd41d'});SW=1;
+
+window.claude?.hot?.snapshot?.(()=>({...S,el:done?S.el:Date.now()-t0}));
+const start=data=>{
+  if(data&&typeof data.lvl==='number'&&LEVELS[data.lvl]){S={lvl:data.lvl,found:data.found||[],shown:data.shown||[],misses:data.misses||0,hints:data.hints||0,el:data.el||0};load(S.lvl,true)}
+  else load(0);
+};
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+}
+</script>
+</body>
+</html>
