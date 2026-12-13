@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Christmas Spot the Difference for Kids | Free Online Game</title>
-<meta name="description" content="Free Christmas spot the difference game for young children. Six festive picture levels with Santa, a reindeer, a penguin, a highland cow, a baby cow and a snow globe. Big, touch-friendly and made for classroom whiteboards.">
+<meta name="description" content="Free Christmas spot the difference game for young children. Six festive picture levels: a highland cow dressed as Santa in his sleigh, a dancing highland cow, Santa, a puppy, a squirrel and a Christmas fairy. Big, touch-friendly and made for classroom whiteboards.">
 <meta property="og:title" content="Christmas Spot the Difference">
 <meta property="og:description" content="Free Christmas spot the difference game for young children, made for classroom whiteboards.">
 <meta property="og:type" content="website">
@@ -204,12 +204,12 @@ const pic=n=>D=>`<image href="img/s${n}${D.size?'B':'A'}.jpg" x="0" y="0" width=
 
 /* ---------- levels ---------- */
 const LEVELS=[
- {name:'Santa',draw:pic(1),diffs:[{id:"cloud",x:80,y:62,r:28,t:"Missing cloud"},{id:"present",x:357,y:214,r:18,t:"Purple present"},{id:"glove",x:76,y:269,r:21,t:"Glove colour"},{id:"buckle",x:166,y:279,r:21,t:"Silver buckle"},{id:"boot",x:133,y:345,r:21,t:"Brown boot"},{id:"runners",x:318,y:308,r:52,t:"Grey sleigh runners"}]},
- {name:'Reindeer',draw:pic(2),diffs:[{id:"bulb",x:115,y:88,r:17,t:"Blue light"},{id:"gone",x:314,y:135,r:14,t:"Missing light"},{id:"shine",x:102,y:190,r:22,t:"No shine on nose"},{id:"redbulb",x:289,y:202,r:16,t:"Red light"},{id:"bulb2",x:163,y:308,r:16,t:"Green light"},{id:"scarf",x:238,y:322,r:46,t:"Blue scarf"}]},
- {name:'Penguin',draw:pic(3),diffs:[{id:"flake",x:162,y:60,r:14,t:"Missing snowflake on hat"},{id:"brow",x:241,y:110,r:16,t:"Missing eyebrow"},{id:"pompom",x:70,y:191,r:35,t:"Red pompom"},{id:"eye",x:181,y:168,r:22,t:"Blue eye"},{id:"fringe",x:266,y:307,r:22,t:"Yellow scarf fringe"},{id:"foot",x:195,y:368,r:20,t:"Red foot"}]},
- {name:'Highland cow',draw:pic(4),diffs:[{id:"horn",x:322,y:98,r:28,t:"Brown horn"},{id:"berry",x:150,y:93,r:14,t:"Yellow berry"},{id:"shine",x:240,y:167,r:14,t:"Missing eye shine"},{id:"tassels",x:100,y:318,r:28,t:"Green scarf end"},{id:"pflake",x:176,y:326,r:16,t:"Missing snowflake on present"},{id:"hoof",x:307,y:360,r:22,t:"Grey hoof"}]},
- {name:'Baby cow',draw:pic(5),diffs:[{id:"berry",x:115,y:105,r:14,t:"Yellow berry"},{id:"ear",x:305,y:115,r:26,t:"White ear"},{id:"tail",x:60,y:278,r:28,t:"Brown tail"},{id:"bow",x:230,y:272,r:24,t:"Blue bow"},{id:"spot",x:103,y:332,r:16,t:"Missing spot on leg"},{id:"star",x:362,y:356,r:14,t:"Missing star on present"}]},
- {name:'Snow globe',draw:pic(6),diffs:[{id:"star",t:"Missing star",x:92,y:90,r:25},{id:"snowman",t:"Missing snowman",x:325,y:258,r:46},{id:"bauble",t:"Bauble colour",x:58,y:248,r:18},{id:"cane",t:"Green candy cane",x:239,y:290,r:18},{id:"shine",x:366,y:97,r:26,t:"Missing shine on glass"},{id:"chimney",x:258,y:182,r:22,t:"Grey chimney"}]}
+ {name:'Santa cow',draw:pic(1),diffs:[{id:"pompom",x:107,y:122,r:28,t:"Green pompom"},{id:"horn",x:300,y:67,r:30,t:"Dark horn"},{id:"lantern",x:104,y:232,r:30,t:"Blue lantern light"},{id:"bow",x:315,y:195,r:34,t:"Yellow bow on present"},{id:"bell",x:213,y:350,r:22,t:"Silver bell"},{id:"scarf",x:180,y:225,r:40,t:"Red scarf"}]},
+ {name:'Dancing cow',draw:pic(2),diffs:[{id:"hat",x:255,y:55,r:56,t:"Green hat"},{id:"star",x:337,y:214,r:20,t:"Red star"},{id:"cane",x:70,y:302,r:32,t:"Green candy cane"},{id:"bauble",x:250,y:351,r:20,t:"Blue bauble"},{id:"ball",x:51,y:367,r:24,t:"Purple ball"},{id:"flake",x:61,y:59,r:24,t:"Missing snowflake"}]},
+ {name:'Santa',draw:pic(3),diffs:[{id:"nose",x:232,y:79,r:18,t:"Red nose"},{id:"glove",x:336,y:70,r:34,t:"Blue glove"},{id:"buckle",x:252,y:202,r:24,t:"Silver buckle"},{id:"boot",x:160,y:372,r:30,t:"Black boot"},{id:"sack",x:82,y:205,r:55,t:"Green sack"},{id:"cuff",x:252,y:330,r:24,t:"Yellow trouser cuff"}]},
+ {name:'Puppy',draw:pic(4),diffs:[{id:"pompom",x:42,y:181,r:34,t:"Green pompom"},{id:"berries",x:122,y:85,r:20,t:"Yellow berries"},{id:"bow",x:200,y:280,r:46,t:"Red bow"},{id:"bowtie",x:275,y:231,r:18,t:"Blue bow tie"},{id:"paw",x:131,y:357,r:32,t:"Pink paw pads"},{id:"present",x:340,y:352,r:42,t:"Purple present"}]},
+ {name:'Squirrel',draw:pic(5),diffs:[{id:"berries",x:120,y:67,r:20,t:"Yellow berries"},{id:"nut",x:42,y:243,r:26,t:"Green nutcracker coat"},{id:"stocking",x:262,y:285,r:32,t:"Purple stocking"},{id:"boot",x:58,y:368,r:42,t:"Blue boot"},{id:"acorn",x:268,y:347,r:20,t:"Silver acorn"},{id:"nose",x:160,y:188,r:22,t:"Pink nose"}]},
+ {name:'Christmas fairy',draw:pic(6),diffs:[{id:"star",x:244,y:70,r:46,t:"Red star"},{id:"hairbow",x:82,y:65,r:26,t:"Blue hair bow"},{id:"shoe",x:36,y:272,r:24,t:"Green shoe"},{id:"bell",x:196,y:224,r:20,t:"Silver bell"},{id:"bauble",x:292,y:252,r:20,t:"Blue bauble"},{id:"ribbon",x:152,y:345,r:32,t:"Purple ribbon bow"}]}
 ];
 
 /* ---------- game state ---------- */
